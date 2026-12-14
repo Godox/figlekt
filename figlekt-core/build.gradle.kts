@@ -2,7 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     kotlin("multiplatform")
-    `maven-publish`
+    id("com.vanniktech.maven.publish")
 }
 
 
@@ -40,11 +40,37 @@ kotlin {
     }
 }
 
-publishing {
-    publications.withType<MavenPublication>().configureEach {
-        pom {
-            name.set("figlekt-core")
-            description.set("A FIGlet utility for Kotlin Multiplatform, with embedded fonts compiled into common code.")
+mavenPublishing {
+    publishToMavenCentral()
+    if (providers.gradleProperty("signingInMemoryKey").isPresent) {
+        signAllPublications()
+    }
+
+    coordinates(group.toString(), "figlekt-core", version.toString())
+
+    pom {
+        name.set("figlekt-core")
+        description.set("A FIGlet utility for Kotlin Multiplatform, with embedded fonts compiled into common code.")
+        inceptionYear.set("2026")
+        url.set("https://github.com/Godox/figlekt/")
+        licenses {
+            license {
+                name.set("MIT License")
+                url.set("https://opensource.org/licenses/MIT")
+                distribution.set("repo")
+            }
+        }
+        developers {
+            developer {
+                id.set("Godox")
+                name.set("Godox")
+                url.set("https://github.com/Godox/")
+            }
+        }
+        scm {
+            url.set("https://github.com/Godox/figlekt/")
+            connection.set("scm:git:git://github.com/Godox/figlekt.git")
+            developerConnection.set("scm:git:ssh://git@github.com/Godox/figlekt.git")
         }
     }
 }

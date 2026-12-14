@@ -20,5 +20,5 @@ kotlin {
 }
 
 application {
-    mainClass.set("fr.godox.figlekt.cli.MainKt")
+    mainClass.set("io.github.godox.figlekt.cli.MainKt")
 }

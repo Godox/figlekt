@@ -37,7 +37,7 @@ Glenn Chappell and Ian Chai. This repository keeps what worked, and changes what
 |--------------------|-------------------------------------------------------------------------|
 | `figlekt-core`     | The library: `Figlekt`, `FigletFont`, `Layout`, with one embedded font.  |
 | `figlekt-generator`| Turns a `.flf` file into Kotlin source, in `commonMain`.                 |
-| `figlekt-plugin`   | Gradle plugin `fr.godox.figlekt.fonts`, generating fonts at build time.  |
+| `figlekt-plugin`   | Gradle plugin `io.github.godox.figlekt.fonts`, generating fonts at build time.  |
 | `figlekt-cli`      | Command line generator, running the same code as the web page.           |
 | `figlekt-webapp`   | Kotlin/Wasm web page to browse the font database, preview it and copy the class. |
 
@@ -47,11 +47,11 @@ Drop a `.flf` file into `src/commonMain/resources/flf` and apply the plugin:
 
 ```kotlin
 plugins {
-    id("fr.godox.figlekt.fonts")
+    id("io.github.godox.figlekt.fonts")
 }
 
 figlektFonts {
-    figlektPackage.set("fr.godox.figlekt.core")
+    figlektPackage.set("io.github.godox.figlekt.core")
 }
 ```
 

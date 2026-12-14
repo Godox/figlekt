@@ -1,10 +1,10 @@
 @file:OptIn(ExperimentalWasmJsInterop::class)
 
-import fr.godox.figlekt.core.Figlekt
-import fr.godox.figlekt.core.FigletFont
-import fr.godox.figlekt.generator.Figlet
-import fr.godox.figlekt.generator.FigletCatalog
-import fr.godox.figlekt.generator.FigletFontGenerator
+import io.github.godox.figlekt.core.Figlekt
+import io.github.godox.figlekt.core.FigletFont
+import io.github.godox.figlekt.generator.Figlet
+import io.github.godox.figlekt.generator.FigletCatalog
+import io.github.godox.figlekt.generator.FigletFontGenerator
 import kotlin.js.ExperimentalWasmJsInterop
 import kotlin.js.JsString
 import kotlinx.browser.document
@@ -18,7 +18,7 @@ import org.w3c.files.File
 import org.w3c.files.FileReader
 import org.w3c.xhr.XMLHttpRequest
 
-private const val BASE_PACKAGE = "fr.godox.figlekt"
+private const val BASE_PACKAGE = "io.github.godox.figlekt"
 private const val DEFAULT_TEXT = "Figlekt"
 private const val NO_PREVIEW = "Pick a font to see it."
 
