@@ -94,7 +94,7 @@ fun main() {
     fun download(figlet: Figlet) {
         status.textContent = "Downloading ${figlet.filename}..."
         val request = XMLHttpRequest()
-        request.open("GET", "/figlet/${figlet.filename}")
+        request.open("GET", "figlet/${figlet.filename}")
         request.onload = {
             val text = request.responseText
             if (request.status.toInt() == 200 && text.isNotEmpty() && !text.trimStart().startsWith("<")) {
