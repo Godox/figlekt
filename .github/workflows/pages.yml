@@ -31,31 +31,8 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build webapp
-        run: ./gradlew :figlekt-webapp:wasmJsBrowserProductionWebpack
-
-      - name: Bundle FIGlet fonts
-        run: |
-          DIST=figlekt-webapp/build/dist/wasmJs/productionExecutable
-          mkdir -p "$DIST/figlet"
-          cp figlekt-webapp/build/kotlin-webpack/wasmJs/productionExecutable/* "$DIST/"
-          cp figlekt-webapp/build/processedResources/wasmJs/main/index.html "$DIST/"
-          python3 - <<'PY'
-          import os, re, urllib.request
-          dist = os.environ["DIST"]
-          base = "https://www.figlet.org/fonts/"
-          html = urllib.request.urlopen(base, timeout=30).read().decode("utf-8", "ignore")
-          names = sorted(set(re.findall(r'href="([A-Za-z0-9._-]+\.flf)"', html)))
-          for name in names:
-              req = urllib.request.Request(base + name, headers={"User-Agent": "figlekt-pages"})
-              data = urllib.request.urlopen(req, timeout=30).read()
-              if not data.startswith(b"flf2a"):
-                  continue
-              with open(os.path.join(dist, "figlet", name), "wb") as f:
-                  f.write(data)
-              print(name)
-          print(f"bundled {len(names)} fonts")
-          PY
+      - name: Build webapp and bundle fonts
+        run: ./gradlew :figlekt-webapp:bundleFigletFonts
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
