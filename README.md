@@ -87,13 +87,13 @@ class straight into your IDE:
 ./gradlew :figlekt-webapp:wasmJsBrowserDevelopmentRun
 ```
 
-Or serve the production build, with a proxy to `figlet.org` (it sends no CORS header, the browser
-cannot fetch the fonts on its own):
+Or build the production bundle (with fonts bundled for static hosting):
 
 ```
-./gradlew :figlekt-webapp:wasmJsBrowserDistribution
-python3 figlekt-webapp/serve.py --port 8085
+./gradlew :figlekt-webapp:bundleFigletFonts
 ```
+
+The static site is written to `figlekt-webapp/build/dist/wasmJs/productionExecutable/`.
 
 ## Command line
 
