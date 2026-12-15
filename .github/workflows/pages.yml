@@ -32,12 +32,14 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build webapp
-        run: ./gradlew :figlekt-webapp:wasmJsBrowserDistribution
+        run: ./gradlew :figlekt-webapp:wasmJsBrowserProductionWebpack
 
       - name: Bundle FIGlet fonts
         run: |
           DIST=figlekt-webapp/build/dist/wasmJs/productionExecutable
           mkdir -p "$DIST/figlet"
+          cp figlekt-webapp/build/kotlin-webpack/wasmJs/productionExecutable/* "$DIST/"
+          cp figlekt-webapp/build/processedResources/wasmJs/main/index.html "$DIST/"
           python3 - <<'PY'
           import os, re, urllib.request
           dist = os.environ["DIST"]
