@@ -81,7 +81,7 @@ public val Font.doom: FigletFont
 ## Web page
 
 Browse the font database, preview the selected font on a text of your own, and copy the generated
-class straight into your IDE:
+class straight into your IDE: <https://godox.github.io/figlekt/>
 
 ```
 ./gradlew :figlekt-webapp:wasmJsBrowserDevelopmentRun
